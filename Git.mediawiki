@@ -1,0 +1,20 @@
+
+* git clone = git init + git fetch
+* git pull = git fetch + git merge
+* git pull --rebase = git fetch + git rebase
+
+== merge と rebase の違い ==
+* http://www.slideshare.net/kotas/git-15276118
+
+== 早送り(fast forward)マージ ==
+git のマージには普通のマージと早送りマージがある。
+* http://www.slideshare.net/kotas/git-15276118
+
+コマンドと2つのマージの対応は以下の通り。
+* git merge : 早送り可能なものは早送りマージ、できないものは通常マージ
+* git merge --no-ff : 常に通常マージ
+* git merge --ff-only : 常に早送りマージ、できないものはエラー
+
+== git svn ==
+git から svn リポジトリを操作するためのコマンド群…だが、かなり扱いが難しい印象。
+* [[http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94]]

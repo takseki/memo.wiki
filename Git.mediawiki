@@ -1,10 +1,17 @@
+__NOTOC__
 
-* git clone = git init + git fetch
+== pull ==
+git pull は2つの操作の組み合わせになっている
 * git pull = git fetch + git merge
 * git pull --rebase = git fetch + git rebase
+ついでに、
+* git clone = git init + git fetch
 
 == merge と rebase の違い ==
 * http://www.slideshare.net/kotas/git-15276118
+
+* 公開リポジトリにプッシュしたコミットをリベースしてはいけない
+** https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%AA%E3%83%99%E3%83%BC%E3%82%B9
 
 == 早送り(fast forward)マージ ==
 git のマージには普通のマージと早送りマージがある。
@@ -17,4 +24,6 @@ git のマージには普通のマージと早送りマージがある。
 
 == git svn ==
 git から svn リポジトリを操作するためのコマンド群…だが、かなり扱いが難しい印象。
+
+下記に運用例が載っているが、merge --no-ff, pull --rebaseなどが出てきて、実際、この通りにしないとエラーになる模様。
 * [[http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94]]

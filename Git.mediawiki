@@ -32,6 +32,14 @@ svnと違って、マージといっても、ローカルリポジトリのブ�
  git config --global push.default simple
 としておく。
 
+== リモートトラッキングブランチの設定と確認 ==
+* ローカルブランチが追跡するリモートブランチを確認するには
+ git branch -vv
+* git branch -u(--set-upstream) で設定する
+ git branch -u origin/hoge_br
+* push するときに -u(--set-upstream) オプションをつけると設定を同時にやってくれる
+ git push -u origin hoge_br
+
 == git svn ==
 git から svn リポジトリを操作するためのコマンド群
 

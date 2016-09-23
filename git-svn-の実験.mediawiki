@@ -59,3 +59,18 @@ sandbox/seki に svn リポジトリを作り、これを元にした git リポ
 * git commit で master にコミットする。
 * git svn dcommit で svn にコミットする。
 * git push でリモートリポジトリに反映する。
+commit のあと dcommit すると直前のコミットのデータが変わる。
+そのため、commit→push→dcommitとすると、リモートとローカルの状態に齟齬が生じるため、pushできなくなる。
+
+== もっと単純な形 ==
+上記のフローは複雑過ぎる。実際にはsvn/trunkをコピーしたローカルブランチを直接変更してもよい。下記が参考になる。
+* https://gist.github.com/uasi/2468927
+
+remotes/svn/trunk が設定されている状態とすると、
+ $ git co trunk svn/trunk
+ $ (編集, git commit 繰り返す)
+ $ git svn dcommit
+svnブランチに変更加える場合も最初のcoの引数をブランチに変えれば良い。
+pushは適宜やっていてよいが、dcommitするときは、最後のcommitとdcommitの間にpush挟まないようにする。
+
+途中で svn の変更を取り込む場合は？ svn rebaseしても大丈夫なのか？

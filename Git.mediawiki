@@ -1,4 +1,7 @@
 __NOTOC__
+== Git全般 ==
+特にブランチまわりは下記が一番分かりやすい
+* https://git-scm.com/book/ja/v2
 
 == pull ==
 git pull は2つの操作の組み合わせになっている

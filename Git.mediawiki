@@ -4,14 +4,14 @@ __NOTOC__
 git pull は2つの操作の組み合わせになっている
 * git pull = git fetch + git merge
 * git pull --rebase = git fetch + git rebase
-ついでに、
-* git clone = git init + git fetch
 
 == merge と rebase の違い ==
 * http://www.slideshare.net/kotas/git-15276118
 
 * 公開リポジトリにプッシュしたコミットをリベースしてはいけない
 ** https://git-scm.com/book/ja/v2/Git-%E3%81%AE%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E6%A9%9F%E8%83%BD-%E3%83%AA%E3%83%99%E3%83%BC%E3%82%B9
+
+* 似たものに、merge --squashというのもある。。
 
 == 早送り(fast forward)マージ ==
 git のマージには普通のマージと早送りマージがある。

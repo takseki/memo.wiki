@@ -5,8 +5,8 @@ __NOTOC__
 svn とは以下の点が大きく異なる。複雑なので、図がない解説書はまずダメだと思って良い。
 
 === ステージ ===
-git は
- working directory -- add --> staging area -- commit --> repository
+svn は作業コピーとリポジトリの2段階だが、Git は
+ working directory -- (add) --> staging area -- (commit) --> repository
 の3段階で変更を管理する
 
 === ブランチ ===

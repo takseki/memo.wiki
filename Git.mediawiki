@@ -98,6 +98,10 @@ git側から変更をするときは必ずブランチ切らないと駄目だ�
 |.git/config
 |なし
 |}
+
+== ページャ ==
+git diffなどで、Windowsのファイルが文字化けするので困った。以下のようにした。
+ $ git config --global core.pager "nkf -w | tr -d '\r' | less"
 == 無視するファイルを設定する ==
 === リポジトリに設定したい場合 ===
 .gitignore を設定したいディレクトリにおいて git 管理下におく

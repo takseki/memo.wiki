@@ -75,3 +75,38 @@ git側から変更をするときは必ずブランチ切らないと駄目だ�
 
 結局、git svn は "svn リポジトリ + git ローカルリポジトリ" の組み合わせで使うのに留めるのが無難？
 
+== gitの設定 ==
+ git config --global user.emal hoge@foo.jp
+みたいな設定の仕方をする。設定値一覧を見るには
+ git config -l
+
+影響範囲によって3種類のレベルがある。優先度はローカル、グローバル、システムの順。
+{|
+!レベル
+!設定ファイル
+!オプション
+|-
+|システム
+|/etc/gitconfig
+|"--system"
+|-
+|グローバル
+|~/.gitconfig 
+|"--global"
+|-
+|ローカル
+|.git/config
+|なし
+|}
+== 無視するファイルを設定する ==
+=== リポジトリに設定したい場合 ===
+ .gitignore を設定したいディレクトリにおいて git 管理下におく
+=== 個人的に設定したい場合 ===
+globalに設定する場合、~/.gitignore_global に無視リストを書いて、
+ git config --global core.excludesfile ~/.gitignore_global
+とする。
+リポジトリ単位で設定する場合、.git/info/exclude に無視リストを書く。
+
+== ファイル属性の変更を無視する ==
+ git core.filemode false
+Cygwin 使っている場合、ファイル属性が扱いづらいので、これを設定したりする。

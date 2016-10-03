@@ -99,18 +99,19 @@ git側から変更をするときは必ずブランチ切らないと駄目だ�
 |なし
 |}
 
-== ページャ ==
+=== ページャ ===
 git diffなどで、Windowsのファイルが文字化けするので困った。以下のようにした。
  $ git config --global core.pager "nkf -w | tr -d '\r' | less"
-== 無視するファイルを設定する ==
-=== リポジトリに設定したい場合 ===
+
+=== 無視するファイルを設定する ===
+==== リポジトリに設定したい場合 ====
 .gitignore を設定したいディレクトリにおいて git 管理下におく
-=== 個人的に設定したい場合 ===
+==== 個人的に設定したい場合 ====
 globalに設定する場合、~/.gitignore_global に無視リストを書いて、
  git config --global core.excludesfile ~/.gitignore_global
 とする。
 リポジトリ単位で設定する場合、.git/info/exclude に無視リストを書く。
 
-== ファイル属性の変更を無視する ==
+=== ファイル属性の変更を無視する ===
  git core.filemode false
 Cygwin 使っている場合、ファイル属性が扱いづらいので、これを設定したりする。

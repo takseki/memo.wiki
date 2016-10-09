@@ -74,3 +74,26 @@ svnブランチに変更加える場合も最初のcoの引数をブランチに
 pushは適宜やっていてよいが、dcommitするときは、最後のcommitとdcommitの間にpush挟まないようにする。
 
 途中で svn の変更を取り込む場合は？ svn rebaseしても大丈夫なのか？
+
+== git svn clone でつくった git リポジトリをベースに作業する ==
+* 参考 : https://rip747.wordpress.com/2009/06/17/reviving-a-git-svn-clone/
+
+git svn clone でリポジトリを一度作ったら、git svn clone をせずに以下のように svn にアクセス可能なローカルリポジトリが作れる。
+ // git リポジトリを clone
+ $ git clone <gitのURI>
+ // git svn clone したときとオプションを合わせること! 
+ $ git svn init <svnのURI>
+ // これで.git/configを見るとsvn-remoteの情報がたしかに作られていることが分かる
+ $ cat .git/config
+ [svn-remote "svn"]
+        url = svn+ssh://gw.synthesis.co.jp/home1/sandbox/svn_repo/seki
+        fetch = :refs/remotes/git-svn
+ // ところが、これだけでは git svn * のコマンドが失敗する。
+ // 原因は refs/remotes/git-svn の情報が作られていないため。
+ // 以下のようにする。
+ $ git update-ref refs/remote/git-svn refs/remote/origin/master
+ // リモートブランチremotes/git-svnが追加されたことが分かる
+ $ git br -a -vv
+ master                    c7b12d0 
+ remotes/git-svn           c7b12d0  <- これが追加される
+ remotes/origin/master     c7b12d0 

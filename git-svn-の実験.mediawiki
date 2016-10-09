@@ -88,7 +88,8 @@ git svn clone でリポジトリを一度作ったら、git svn clone をせず�
  [svn-remote "svn"]
         url = svn+ssh://gw.synthesis.co.jp/home1/sandbox/svn_repo/seki
         fetch = :refs/remotes/git-svn
- // ところが、これだけでは git svn * のコマンドが失敗する。
+ // ところが、これだけでは git svn * のコマンドが失敗する。以下のようなエラーになる。
+ // Unable to determine upstream SVN information from working tree history
  // 原因は refs/remotes/git-svn の情報が作られていないため。
  // 以下のようにする。
  $ git update-ref refs/remote/git-svn refs/remote/origin/master

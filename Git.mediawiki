@@ -125,3 +125,6 @@ Cygwin 使っている場合、ファイル属性が扱いづらいので、こ�
 === 改行コード自動変換 ===
  git core.autocrlf true
 改行コード CRLF のプロジェクトでは、メンバー間で設定を合わせておかないと、改行コードの混在の元になる。
+
+global設定を変換なしにしておいて、リポジトリ単位で変える場合、cloneする時点で設定したいけどやり方が分からない。
+global設定で autocrlf=true にした後、local設定で autocrlf=true を設定。その後、global設定をautocrlf=falseに戻す。

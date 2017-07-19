@@ -25,9 +25,14 @@ git pull は2つの操作の組み合わせになっている。きちんと動�
 
 === pull のよくないところ ===
 コミットの時系列が混ざるだけで (not FF) merge になるので、論理的に編集が衝突していばい場合でも、無駄に merge コミットが発生する。
+
 しかも、master で pull すると、
  pull = fetch + merge origin/master
 となる。これは ローカルの master を1st parentとしてorigin/master を取り込む動作になっているから気持ち悪い。マージするたびに、幹と派生が入れ替わるように見える。
+
+これが pull --rebaseだと
+ pull --rebase = fetch + rebase origin/master
+となり、originの変更を origin/master の上に乗せることになるから、ちょうどよい。
 
 == merge と rebase の違い ==
 * http://www.slideshare.net/kotas/git-15276118

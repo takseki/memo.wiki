@@ -24,7 +24,7 @@ git pull は2つの操作の組み合わせになっている。きちんと動�
 * git pull --rebase = git fetch + git rebase
 
 === pull のよくないところ ===
-コミットの時系列が混ざるだけで (not FF) merge になるので、論理的に編集が衝突していばい場合でも、無駄に merge コミットが発生する。
+コミットの時系列が混ざるだけで (not FF) merge になるので、論理的に編集が衝突していない場合でも、無駄に merge コミットが発生する。
 
 しかも、master で pull すると、
  pull = fetch + merge origin/master

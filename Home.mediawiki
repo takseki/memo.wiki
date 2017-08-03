@@ -1,3 +1,4 @@
 Welcome to the memo wiki!
 * [[Git]]
 * [[Visual C]]
+* [[『プログラミングのための確率統計』]]

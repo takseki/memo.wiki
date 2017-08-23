@@ -32,7 +32,7 @@ git pull は2つの操作の組み合わせになっている。きちんと動�
 
 これが pull --rebaseだと
  pull --rebase = fetch + rebase origin/master
-となり、originの変更を origin/master の上に乗せることになるから、ちょうどよい。
+となり、ローカルの master の変更を origin/master の上に乗せることになるから、ちょうどよい。
 
 == merge と rebase の違い ==
 * http://www.slideshare.net/kotas/git-15276118

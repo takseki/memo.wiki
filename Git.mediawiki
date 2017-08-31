@@ -80,18 +80,6 @@ svnと違って、マージといっても、ローカルリポジトリのブ�
 * push するときに -u(--set-upstream) オプションをつけると設定を同時にやってくれる
  git push -u origin hoge_br
 
-== git svn ==
-git から svn リポジトリを操作するためのコマンド群
-
-下記にsvnリポジトリとそれと同期するgitリモートリポジトリを並立させた運用例が載っているが、かなり扱いが難しい。
-* [[http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94]]
-
-git側から変更をするときは必ずブランチ切らないと駄目だったり、merge --no-ff, pull --rebaseなどのオプションが必須だったり、かなり慎重な操作が求められる。実際、この辺を守らないとすぐエラーになる。
-
-* [[git svn の実験]]
-
-結局、git svn は "svn リポジトリ + git ローカルリポジトリ" の組み合わせで使うのに留めるのが無難？
-
 == gitの設定 ==
  git config --global user.emal hoge@foo.jp
 みたいな設定の仕方をする。設定値一覧を見るには

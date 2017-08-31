@@ -110,8 +110,40 @@ Gitトピックブランチ上での複数のコミットを、svn上では1つ�
  // 必要ならリモートに反映
  $ git push
 
+==== svnブランチをGitに取り込む ====
+新たにsvnブランチを作った場合、Gitには以下のように反映できる。
+
+ // svn の変更を取り込む
+ // master で git svn rebase しているだけだと、svn trunk の情報しか取ってこないので、svnブランチの情報を得るには git svn fetch を使う。
+ // 単に git svn fetch だと、初回はsvnブランチとsvnタグの情報を全部取得するため、やや時間がかかる。
+ // 過去のタグやブランチはいらない場合、-r 2100:HEAD のようなオプションでリビジョン範囲を指定する。
+ // 一度fetchしたあとは、自動的にそれより後のリビジョンからfetchするようになるので、初回のfetchのときだけ範囲指定する。
+ $ git svn fetch (-r xxxx:HEAD)
+ // svnブランチに対応したリモートブランチができていることを確認する
+ $ git branch -r -vv
+   svn/RB-7.3.1           19e65f6 7.3.1.0　リリース向け更新
+ // Git のブランチを作成
+ $ git checkout -b RB-7.3.1 svn/RB-7.3.1
+ // リモートに反映
+ $ git push -u origin RB-7.3.1
+
+=== svnタグをGitに取り込む ===
+新たにsvnタグを作った場合、Gitには以下のように反映できる。
+
+svn ブランチの場合と同様、git svn fetch を使う。
+ // svn の変更を取り込む
+ // -r オプションの使い方は svn ブランチ取込の項目を参照
+ $ git svn fetch (-r xxxx:HEAD)
+ // svnタグに対応したリモートブランチができていることを確認する
+ $ git branch -r -vv
+   svn/tags/REL-7.4.0.19  484888f release tag of 7.4.0.19
+ // Git のタグを作成
+ $ git tag REL-7.4.0.19 svn/tags/REL-7.4.0.19
+ // リモートに反映
+ $ git push origin --tags
+
 == もっと単純な形 ==
-上記のフローは複雑過ぎる。実際にはsvn/trunkをコピーしたローカルブランチを直接変更してもよい。下記が参考になる。
+単純な運用であれば、svn/trunkをコピーしたローカルブランチを直接変更してもよい。下記が参考になる。
 * https://gist.github.com/uasi/2468927
 
 remotes/svn/trunk が設定されている状態とすると、

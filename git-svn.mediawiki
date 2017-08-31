@@ -1,54 +1,78 @@
-__NOTOC__
-== 作業メモ ==
-=== 参考 ===
-* http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94
-
-=== やりたいこと ===
+== 方針 ==
 やりたいのは、既存 svn と同期可能な git リポジトリを作ること。
 svn は社外からも見えており、社外開発者は svn に対して変更をする。
 git リポジトリは社内からのみ見えて、複数の社内開発者が参照する。社内開発者は svn には触らない。
 git <=> svn 間の作業は管理者が行う。
 
-=== 試したこと ===
-sandbox/seki に svn リポジトリを作り、これを元にした git リポジトリをここに構築して、色々実験。
-
-開発者がgitのブランチにコミット、プッシュ→管理者がマスターブランチに取り込み、svnに反映
-のサイクルが回るのを確認した。
-
-とりあえず、'''開発者がmasterを直接変更するとうまく行かない。'''dcommit が失敗したりなんだりで、わりと致命的なレベルでどうにもならなくなる。なので必ずブランチを立てて変更を行うようにする。
-
-管理者がsvnの変更をgitに取り込む→開発者が取り込む、の流れも確認した。
-
-=== 確認必要 ===
-* 開発者が複数の場合
-* 途中で svn の変更と git の変更が混ざった場合
-* 管理者は最初どうやってワーキングツリーを準備するものなのか？ git svn clone するしかないの？
-* svn のブランチ・タグとの関係
-* git の複数のコミットをまとめてから svn に反映できないか
-
 == フローまとめ ==
-=== 準備 ===
-* svn のリポジトリは trunk, branches, tags から成る（この構成であるかどうかで差が出るらしいがよく分かってない）。
-* git svn clone SVN_REPOSITORY でgitローカルリポジトリとして取ってくる。
+=== 最初の準備 ===
+* svn のリポジトリは trunk, branches, tags から成る。
+* git svn clone -s --prefix=svn/ SVN_REPOSITORY でgitローカルリポジトリとして取ってくる。
 * git remote add でgit リポジトリに追加。
 
 === 開発者 ===
 ==== 準備 ====
 * git clone でリポジトリ取ってくる。
-** このローカルリポジトリから git svn コマンド発行してもsvnリポジトリには作用できない？（未確認）
 
-==== svn の変更を取り込む ====
-* master で git pull --rebase して変更を取り込む。
+==== ブランチを作る ====
+dev_br という名前のブランチを例とする。
+ $ git checkout master
+ $ git checkout -b dev_br
 
-==== 変更を行う ====
-* (重要)masterには直接変更を加えない。必ずブランチを作る
-* ブランチでコミットを重ねて、キリの良いところでブランチを push。
+==== ブランチでのコミット作業 ====
+ // 作業ブランチをdev_br にする。（!!重要!! 何をするにしても必ず開発ブランチで作業すること）
+ $ git checkout dev_br
+ // あとは普通に、編集してcommitのサイクル (git add, git commit)
+
+==== ブランチでのコミットをリモートに反映させる ====
+ブランチの内容を共有する場合はリモートにpushする。
+ $ git checkout dev_br
+ $ git push -u origin dev_br (引数つけるのは初回のpushだけ。2回め以降は git push で良い。)
+
+==== masterの変更を取り込む ====
+ $ git checkout dev_br
+ // リモートの変更を取得
+ $ git fetch
+ // masterの変更をブランチにマージする。
+ $ git merge --no-commit origin/master
+ // コンフリクトしたら編集してgit add
+ // 動作確認してコミット
+ $ git commit (masterの変更を取り込み、みたいなコミットログを入れる)
 
 === 管理者 ===
 ==== 準備 ====
-* 最初に git svn clone で作ったローカルリポジトリをそのまま使う
-** 別途新たに作業ディレクトリ用意したいときはどうするものなのか？
-
+** この状態では git svn コマンド発行してもsvnリポジトリには作用できないので、以下の操作をする。
+ // git svn clone と同じオプションで git svn init する
+ $ git svn init -s --prefix=svn/ svn+ssh://hogehoge
+ // これだけだと git svn * コマンドが失敗する (Unable to determine upstream SVN information from working tree history となる)
+ // 一方、.git/config には以下のようなエントリーができている。
+ // [svn-remote "svn"]
+ //       url = svn+ssh://hogehoge
+ //       fetch = trunk:refs/remotes/svn/trunk
+ //       branches = branches/*:refs/remotes/svn/*
+ //       tags = tags/*:refs/remotes/svn/tags/*
+ // この refs/remotes/svn/trunk などが .git/refs に設定されていないのが問題のようだ。
+ // svnの各ブランチやタグがgitのどのコミットに対応するかを指定しなければならない。
+ // そこで、refs/remotes/svn/trunk を master と同じコミットを指すように設定する。
+ $ git update-ref refs/remotes/svn/trunk master
+ // remotes/svn/trunk が設定できたか確認する
+ $ git branch -a -vv
+ * master                0b7be62 [origin/master]
+   remotes/origin/HEAD   -> origin/master
+   remotes/origin/master 0b7be62 
+   remotes/svn/trunk     0b7be62  ← 追加される。
+<!--
+ // 同様に svn/tags を既存の Git tag と関連付けるには以下のようにする。
+ $ for TAG_NAME in $(git tag); do git update-ref "refs/remotes/svn/tags/$TAG_NAME" "$TAG_NAME"; done
+ // remotes/svn/tags/* が設定できたか確認する
+ $ git branch -a -vv
+ * master                         0b7be62 [origin/master] 棚割分析ガイダンス
+   remotes/origin/HEAD            -> origin/master
+   remotes/origin/master          0b7be62 
+   remotes/svn/tags/REL-5.60.1.11 b0b8743 
+   remotes/svn/tags/REL-5.60.1.12 5b307be 
+   :(以下略)
+-->
 ==== svn の変更の取り込み ====
 * master で git svn rebase として svn の変更を取り込む
 * git push してリモートリポジトリに反映させる
@@ -98,3 +122,6 @@ git svn clone でリポジトリを一度作ったら、git svn clone をせず�
  master                    c7b12d0 
  remotes/git-svn           c7b12d0  <- これが追加される
  remotes/origin/master     c7b12d0 
+
+== 参考 ==
+* http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94

@@ -11,7 +11,6 @@ git <=> svn 間の作業は管理者が行う。
 
 == フローまとめ ==
 === 最初の準備 ===
-* svn のリポジトリは trunk, branches, tags から成る。
 * git svn clone -s --prefix=svn/ SVN_REPOSITORY でgitローカルリポジトリとして取ってくる。
 * git remote add でgit リポジトリに追加。
 

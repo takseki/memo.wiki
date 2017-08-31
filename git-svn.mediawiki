@@ -42,7 +42,7 @@ dev_br という名前のブランチを例とする。
 
 === 管理者 ===
 ==== 準備 ====
-** この状態では git svn コマンド発行してもsvnリポジトリには作用できないので、以下の操作をする。
+git clone でリポジトリとってくるが、それだけでは、git svn コマンド発行してもsvnリポジトリには作用できないので、以下の操作をする。
  // git svn clone と同じオプションで git svn init する
  $ git svn init -s --prefix=svn/ svn+ssh://hogehoge
  // これだけだと git svn * コマンドが失敗する (Unable to determine upstream SVN information from working tree history となる)
@@ -67,25 +67,48 @@ dev_br という名前のブランチを例とする。
  $ for TAG_NAME in $(git tag); do git update-ref "refs/remotes/svn/tags/$TAG_NAME" "$TAG_NAME"; done
  // remotes/svn/tags/* が設定できたか確認する
  $ git branch -a -vv
- * master                         0b7be62 [origin/master] 棚割分析ガイダンス
+ * master                         0b7be62 [origin/master]
    remotes/origin/HEAD            -> origin/master
    remotes/origin/master          0b7be62 
    remotes/svn/tags/REL-5.60.1.11 b0b8743 
    remotes/svn/tags/REL-5.60.1.12 5b307be 
    :(以下略)
 -->
-==== svn の変更の取り込み ====
-* master で git svn rebase として svn の変更を取り込む
-* git push してリモートリポジトリに反映させる
+==== svnに反映させる ====
+svnに影響を与えるため、要注意な操作。
+Gitトピックブランチ上での複数のコミットを、svn上では1つのコミットにまとめる方針を取る。
+ $ git checkout master
+ // あらかじめsvn最新に追従させる
+ $ git svn rebase
+ // ブランチの変更を master にマージする。
+ // masterは特殊なブランチのため、マージ操作も注意を要する。
+ // no-ff にして、ブランチの変更履歴はsvnには反映されず、マージコミットの分だけが反映させるようにする。
+ // no-commit はコミット前に動作確認するためにつける。
+ $ git merge --no-ff --no-commit dev_br
+ // 動作確認して問題ないことを確認後、コミット
+ $ git commit  // ここでのコメントはsvnのコメントにもなるから心して書こう
+ // !!! ここでpushしないこと !!!
+ // svn dcommit で直前のコミットデータが書き換わるため、push後にdcommitするとリモートの状態と齟齬が生じ、pushできなくなる。
+ // svn に反映させる
+ $ git svn dcommit
+ // リモートに反映
+ $ git push
 
-==== 開発者の変更の取り込み ====
-* master で svn の変更をあらかじめ取り込んでおく。
-* git fetch でリモートリポジトリの変更を取得、git merge --no-ff --no-commit BRANCH_NAME でブランチの変更内容を取り込む。動作テストする。
-* git commit で master にコミットする。
-* git svn dcommit で svn にコミットする。
-* git push でリモートリポジトリに反映する。
-commit のあと dcommit すると直前のコミットのデータが変わる。
-そのため、commit→push→dcommitとすると、リモートとローカルの状態に齟齬が生じるため、pushできなくなる。
+==== svnの変更の取り込み ====
+ブランチを作ってからも、時々svnの最新に追従させた方が良い（さもないと最終的なマージ作業が重くなる）。これには以下の方法がある。
+* ブランチをリモートにpushしていない場合、dev_br上で直接 git svn rebase すればよい。
+* そうでない場合は、ブランチでのrebaseは避けないといけないので、以下のようにmasterを通じて行う。
+ $ git checkout master
+ $ git svn rebase
+ // (masterがgit側の変更で進んでいる場合はここでコンフリクトする。が、そういう運用はしない)
+ // dev_brに移動
+ $ git checkout dev_br
+ // masterの変更をブランチにマージする。
+ $ git merge --no-commit master
+ $ (コンフリクトしたら該当ファイルを編集して git add)
+ $ git commit
+ // 必要ならリモートに反映
+ $ git push
 
 == もっと単純な形 ==
 上記のフローは複雑過ぎる。実際にはsvn/trunkをコピーしたローカルブランチを直接変更してもよい。下記が参考になる。
@@ -97,32 +120,6 @@ remotes/svn/trunk が設定されている状態とすると、
  $ git svn dcommit
 svnブランチに変更加える場合も最初のcoの引数をブランチに変えれば良い。
 pushは適宜やっていてよいが、dcommitするときは、最後のcommitとdcommitの間にpush挟まないようにする。
-
-途中で svn の変更を取り込む場合は？ svn rebaseしても大丈夫なのか？
-
-== git svn clone でつくった git リポジトリをベースに作業する ==
-* 参考 : https://rip747.wordpress.com/2009/06/17/reviving-a-git-svn-clone/
-
-git svn clone でリポジトリを一度作ったら、git svn clone をせずに以下のように svn にアクセス可能なローカルリポジトリが作れる。
- // git リポジトリを clone
- $ git clone <gitのURI>
- // git svn clone したときとオプションを合わせること! 
- $ git svn init <svnのURI>
- // これで.git/configを見るとsvn-remoteの情報がたしかに作られていることが分かる
- $ cat .git/config
- [svn-remote "svn"]
-        url = svn+ssh://gw.synthesis.co.jp/home1/sandbox/svn_repo/seki
-        fetch = :refs/remotes/git-svn
- // ところが、これだけでは git svn * のコマンドが失敗する。以下のようなエラーになる。
- // Unable to determine upstream SVN information from working tree history
- // 原因は refs/remotes/git-svn の情報が作られていないため。
- // 以下のようにする。
- $ git update-ref refs/remote/git-svn refs/remote/origin/master
- // リモートブランチremotes/git-svnが追加されたことが分かる
- $ git br -a -vv
- master                    c7b12d0 
- remotes/git-svn           c7b12d0  <- これが追加される
- remotes/origin/master     c7b12d0 
 
 == 参考 ==
 * http://qiita.com/hikaruworld@github/items/0a67da8f5f2af2549c94

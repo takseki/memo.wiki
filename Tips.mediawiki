@@ -1,0 +1,10 @@
+== ドメイン参加しているPCでCygwinのファイルアクセスが遅い ==
+以下のコマンドでpasswd, groupファイルを作る
+ mkpasswd -l -c > /etc/passwd
+ mkgroup -l -c > /etc/group
+-l は local, -c は current の意味。
+
+/etc/nsswitch.conf を編集
+ passwd: files
+ group: files
+デフォルトだと files db の順で検索しに行くところを、files のみにしている。

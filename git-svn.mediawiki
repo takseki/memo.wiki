@@ -12,7 +12,8 @@ git <=> svn 間の作業は管理者が行う。
 
 === 開発者 ===
 ==== 準備 ====
-* git clone でリポジトリ取ってくる。
+git clone でリポジトリ取ってくる。
+ $ git clone GIT_REPOSITORY
 
 ==== ブランチを作る ====
 dev_br という名前のブランチを例とする。

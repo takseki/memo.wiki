@@ -5,7 +5,92 @@
 * unionを使う
 
 == 型定義による明示的継承 ==
+継承をもっとも直接的に実装した方法。
+ typedef struct {
+   int id;
+ } Shape;
+ typedef struct {
+   Shape shape;
+   // 派生部
+   float radius;
+ } Circle;
+ typedef struct {
+   Shape shape;
+   // 派生部
+   float width;
+   float height
+ } Rect;
 
-== void* ==
+=== 基底部へのアクセス ===
+一般に構造体へのポインタ値が先頭メンバへのポインタ値と一致することを利用して以下のように行う。
+ Circle* circle = NewCircle(5.0);
+ ((Shale*)circle)->id;  // up-cast
 
-== union ==
+== 派生部を void* とする ==
+ typedef struct {
+   // 基底部
+   int id;
+   // 派生部
+   void* derived;
+ } Shape;
+ typedef struct {
+   // 派生部
+   float radius;
+ } Circle;
+ typedef struct {
+   // 派生部
+   float width;
+   float height;
+ } Rect;
+ Circle* circle = NewCircle(5.0);
+ Shape* shape = NewShape(circle);  // 内部で shape->derived=circle とする
+
+=== 派生部へのアクセス ===
+ ((Circle*)(shape->derived))->radius
+
+=== 問題点 ===
+継承関係が明示的でなく、派生部に何でも入れられる。Shapeには派生型の情報がないため、派生部へのアクセス時のキャストの一貫性をプログラマが意識して保つ必要がある。
+
+== union を使う ==
+ typedef struct {
+   // 基底部
+   int foo;
+   // 派生部
+   union {
+     float radius;
+     flaot length;
+   } derived;
+ } Shape;
+
+
+= 生成 =
+* 動的生成
+* 静的生成（実体確保）
+
+== 動的生成 ==
+普通のオブジェクト指向言語と同じ。
+コンストラクタに相当する関数を用意して、内部でmallocして、初期化する
+ void NewCircle(Circle* this, float r) {
+   this = (Circle*)malloc(sizeof(Circle));
+   this->radius = r;
+ }
+ Circle* circle = NewCircle(5.0);
+
+== 静的生成（実体確保） ==
+C++ ではコンストラクタによって実体を生成することが可能である。
+ class Circle {
+ private:
+   float radius;
+ public:
+   Circle(float r) : radius(r) {}
+ };
+ Circle circle(5.0);
+Cで行う場合
+ typedef struct {
+   float radius;
+ } Circle;
+ Circle circle = {5.0};
+のように書かないといけない。
+もう少しましな書き方として、以下のような関数形式マクロを提供しておく方法がある。
+ #define NewCircle(r) { (r) }
+ Circle circle = NewCircle(5.0)

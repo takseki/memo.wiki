@@ -2,4 +2,5 @@ Welcome to the memo wiki!
 * [[Git]]
 * [[Visual C]]
 * [[Eclipse]]
+* [[C言語によるオブジェクト指向プログラミング]]
 * [[『プログラミングのための確率統計』]]

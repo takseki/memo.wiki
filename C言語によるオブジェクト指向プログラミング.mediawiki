@@ -1,12 +1,15 @@
 = 生成 =
+オブジェクト生成として、以下の2通りの方法を考察する。
 * 動的生成
 * 静的生成（実体確保）
+一般的なオブジェクト指向言語では動的生成が普通であるが、C(C++も)ではGCがないため、静的生成が好まれるケースがある。また組み込みの環境では動的生成自体用意されていない場合もある。
 
 == 動的生成 ==
 コンストラクタに相当する関数を用意して、内部でmallocして、初期化する
- void NewCircle(Circle* this, float r) {
-   this = (Circle*)malloc(sizeof(Circle));
-   this->radius = r;
+ Circle* NewCircle(float r) {
+   Circle* circle = (Circle*)malloc(sizeof(Circle));
+   circle->radius = r;
+   return circle;
  }
  Circle* circle = NewCircle(5.0);
 
@@ -80,18 +83,27 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
  ((Circle*)(shape->derived))->radius
 
 === 問題点 ===
-継承関係が明示的でなく、派生部に何でも入れられる。Shapeには派生型の情報がないため、派生部へのアクセス時のキャストの一貫性をプログラマが意識して保つ必要がある。
+継承関係が明示的でなく、派生部に何でも入れられる。Shapeには派生型の情報がないため、派生部へのアクセス時のキャストの一貫性をプログラマが意識して保つ必要がある。Shapeに派生型の情報を入れておくことも考えられる。
 
 == union を使う ==
  typedef struct {
    // 基底部
-   int foo;
+   int id;
    // 派生部
    union {
-     float radius;
-     flaot length;
+     Circle circle;
+     Rect rect;
    } derived;
  } Shape;
 
+ Shape* NewCircle(float r) {
+   Shape* shape = malloc(sizeof(Shape));
+   shape->circle->radius = r;
+   return shape;
+ }
+ Shape* shape = NewCircle(5.0)
+
+=== 問題点 ===
+unionなので型サイズが派生部のうち最大のものに合わせられる。
 
 

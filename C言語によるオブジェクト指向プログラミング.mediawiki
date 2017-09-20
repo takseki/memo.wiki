@@ -95,15 +95,19 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
      Rect rect;
    } derived;
  } Shape;
-
  Shape* NewCircle(float r) {
    Shape* shape = malloc(sizeof(Shape));
    shape->circle->radius = r;
    return shape;
  }
- Shape* shape = NewCircle(5.0)
+ Shape* shape = NewCircle(5.0);
+
+=== 派生部へのアクセス ===
+ shape->circle->radius
+void* の場合の派生部へのアクセス時のキャストが不要な代わり、どの要素にアクセスするかが派生型によって変わる。
 
 === 問題点 ===
-unionなので型サイズが派生部のうち最大のものに合わせられる。
+* unionなので型サイズが派生部のうち最大のものに合わせられる。
+* 派生部へのアクセスの一貫性をプログラマが意識して保つ必要がある。Shapeに派生型の情報を入れておくことも考えられる。
 
 

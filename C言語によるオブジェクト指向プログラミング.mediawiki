@@ -28,7 +28,7 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
  } Circle;
  Circle circle = {5.0};
 のように書かないといけない。
-もう少しましな書き方として、以下のような関数形式マクロを提供しておく方法がある。
+以下のような関数形式マクロを提供しておく方法もある。
  #define NewCircle(r) { (r) }
  Circle circle = NewCircle(5.0)
 
@@ -59,7 +59,7 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
 === 基底部へのアクセス ===
 一般に構造体へのポインタ値が先頭メンバへのポインタ値と一致することを利用して以下のように行う。
  Circle* circle = NewCircle(5.0);
- ((Shale*)circle)->id;  // up-cast
+ ((Shape*)circle)->id;  // up-cast
 
 == 派生部を void* とする ==
  typedef struct {

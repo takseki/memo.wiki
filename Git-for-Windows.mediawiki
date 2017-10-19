@@ -19,7 +19,7 @@ Windowsの環境変数として、LANGを設定するとgit diff, git logが化�
 とすると一時的には変えられる。変える必要があるのか分からない。
 
 == コミットログ ==
-デフォルトだとvimになる。vimは
+コミットログのエディタはデフォルトだとvimになる。vimは
  (InstallDir)\usr\bin\vim.exe
 にある。
 

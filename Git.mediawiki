@@ -1,4 +1,3 @@
-__NOTOC__
 == Git全般 ==
 下記サイト(Git Pro Book)が一番分かりやすい。
 * https://git-scm.com/book/ja/v2

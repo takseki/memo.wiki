@@ -6,9 +6,14 @@ osMessage に入れられるのは int か ポインタのみ。
 FreeRTOS の場合、構造体などを実体コピーで入れることができるが CMSIS ではそのインターフェースは用意されていない。
 なので、ポインタ渡しにして、osPoolなどでメモリ実体を管理しないといけない。
 
-osMailの場合、osPoolを内部に含んだosMessageのようになっている。
+osMailは単にosPoolを内部に含んだosMessageと考えて良い。
+ただし、osMailAllocで獲得できるメモリサイズは固定であるため、キューに入れるデータサイズが固定の場合に使うべきである。
 
-== osSignal ==
+== シグナル ==
 osSignalWait は本来は指定したシグナルを AND で待つ仕様であるが、STM32では FreeRTOS の Direct Dask Notification を使って実装されている。
 これだと uint_32 のすべてのビットフラグを OR で待っていることになる。
 osSignalWait の引数に与えているシグナルは、wait解除後にクリアされるシグナルとなっている。
+
+== セマフォ ==
+STM32の実装ではosSemaphoreCreateした時点で、セマフォはgiveされた状態となっている。
+vSemaphoreCreateBinaryというduplecateなFreeRTOS APIを使っているためである。（新しいxSemaphoreCreateBinaryではそのようなことはない）

@@ -26,5 +26,4 @@ Windowsの環境変数として、LANGを設定するとgit diff, git logが化�
 設定ファイル .vimrc をどこに置いたら良いのかよく分からない。
 
 == PowerShell から使う ==
-Windows PowerShell から使う場合、posh-git をインストールするとさらに便利
- http://opcdiary.net/?page_id=27065
+Windows PowerShell から使う場合、posh-git をインストールするとさらに便利 [http://opcdiary.net/?page_id=27065]

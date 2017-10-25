@@ -32,6 +32,20 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
  #define NewCircle(r) { (r) }
  Circle circle = NewCircle(5.0)
 
+= カプセル化 =
+動的生成を使っている場合、実体をエクスポートせず不完全型として宣言することで構造体の中身を隠ぺいできる。
+ // ヘッダファイルには不完全型を宣言する
+ typedef struct Shape* ShapeObj;
+
+ // ヘッダファイルに ShapeObj を使った API を宣言 
+ ShapeObj NewShapeObj();
+ void ShapeHogeMethod(ShapeObj this);
+
+ // 実体をソースファイル（または非公開ヘッダファイル）で定義する
+ struct Shape {
+   // 実体を定義
+ };
+
 = 継承 =
 継承のうちデータ派生についてのみ考える。多態性については後で取り上げる。
 データ派生の仕方として、複数の手法があり得る。
@@ -112,17 +126,3 @@ void* の場合の派生部へのアクセス時のキャストが不要な代�
 * derived.circleというアクセスがめんどくさい。
 * 派生部へのアクセスの一貫性をプログラマが意識して保つ必要がある。Shapeに派生型の情報を入れておくことも考えられる。
 
-= カプセル化 =
-実体をエクスポートせず不完全型として宣言する。
-
- // ヘッダファイルには不完全型を宣言する
- typedef struct Shape* ShapeObj;
-
- // ヘッダファイルに ShapeObj を使った API を宣言 
- ShapeObj NewShapeObj();
- void ShapeHogeMethod(ShapeObj this);
-
- // 実体をソースファイル（または非公開ヘッダファイル）で定義する
- struct Shape {
-   // 実体を定義
- };

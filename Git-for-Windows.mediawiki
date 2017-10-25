@@ -37,4 +37,6 @@ git config -l するとまだ設定が残っている。
  color.status=auto
  color.branch=auto
  color.interactive=true
---global や --local, --system には出てこない。未解決。
+--global, --system, --local のいずれにも出てこないのでどこで設定されているのかよく分からない。とりあえず
+ git config color.diff false
+などとすれば設定を上書きできる。

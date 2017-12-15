@@ -39,7 +39,7 @@ sudo つける
  $ jupyter notebook
 で起動する。
 
-やっぱりjupyter気持ち悪い。やめたい。
+やっぱりjupyterよく分からないし気持ち悪い。やめたい。
 
 
 3系のほうが良いのか?

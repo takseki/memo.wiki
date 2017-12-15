@@ -1,7 +1,9 @@
 == 環境構築 ==
+=== Ubuntu ===
 Windows10 に VirtualBox入れて、Ubunts16.04 LTS をゲストOSとした。
 そのままだと重いので、Guest Additions をインストール。（VirtualBoxのメニューから選ぶだけ）
 
+=== Pythonライブラリ ===
 Pythonは2系と3系の両方入っていた。
  $ python --version
  Python 2.7.12
@@ -13,36 +15,29 @@ pip をインストール。
  $ sudo apt install python-pip
 
 必要なライブラリのパッケージをインストール。(sudo要る場合もある)
+ $ pip install --upgrade pip
  $ pip install numpy
  $ pip install scipy
  $ pip install scikit-learn
  $ pip install matplotlib
  $ pip install pandas
 
-3系(python3コマンド)でも動かせるようにするには、
+(補足) 3系(python3コマンド)でも動かせるようにするには、
  $ sudo apt install python3-pip
 としてpip3でpipと同じようにパッケージをインストールしておく。
 
+
+== サンプルコード動かす ==
+github から clone する。
+
 サンプルコードが Jupyter Notebook で書かれているので、そのままだと実行できない。
 仕方ないから、Jupyter Notebook入れてみる。
- $ pip install jupyter notebook
-エラーになる
- Your pip version is out of date, please install pip >= 9.0.1. pip 8.1.1 detected.
-pip をアップデートする。
- $ pip install --upgrade pip
-
-再度インストール
- $ pip install jupyter notebook
-別のエラーになる
- IOError: [Errno 13] 許可がありません: '/usr/local/lib/python2.7/dist-packages/_scandir.so'
-sudo つける
  $ sudo pip install jupyter notebook
-成功した。
 
  $ jupyter notebook
-で起動する。
-
-やっぱりjupyterよく分からないし気持ち悪い。やめたい。
+で起動する。ブラウザで操作する。
+code/ch02/ch02.ipynb を開く。ボタンで実行できるらしい。
+⇒ やっぱりJupyter Notebookよく分からないし気持ち悪い。やめたい。
 
 .ipynbを.py に変換する
  $ jupyter nbconvert --to python code/ch02/ch02.ipynb
@@ -57,9 +52,8 @@ IPython前提になっている？ところをコメントアウト, 例えば�
   File "/usr/lib/python3.5/tkinter/__init__.py", line 36, in <module>
     import _tkinter
  ImportError: No module named '_tkinter', please install the python3-tk package
+⇒ matplotlib でエラーになっている。いわれた通りインストールしてみる。
 
-matplotlib でエラーになっている。いわれた通りインストールしてみる。
  $ sudo apt install python3-tk
-
  $ python ch02.py 
-動いた。
+⇒ 動いた。

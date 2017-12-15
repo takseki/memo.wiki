@@ -2,14 +2,20 @@
 Windows10 に VirtualBox入れて、Ubunts16.04 LTS をゲストOSとした。
 そのままだと重いので、Guest Additions をインストール。（VirtualBoxのメニューから選ぶだけ）
 
-Python バージョンは 2.7.12
+Pythonは2系と3系の両方入っていた。
+ $ python --version
+ Python 2.7.12
+
+ $ python3 --version
+ Python 3.5.1+
 
 pip をインストール。
- sudo apt install python-pip
+ $ sudo apt install python-pip
 
 必要なライブラリのパッケージをインストール。
- pip install numpy
- pip install scipy
- pip install scikit-learn
- pip install matplotlib
- pip install pandas
+ $ pip install numpy
+ $ pip install scipy
+ $ pip install scikit-learn
+ $ pip install matplotlib
+ $ pip install pandas
+

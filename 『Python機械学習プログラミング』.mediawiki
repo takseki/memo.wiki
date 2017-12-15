@@ -44,7 +44,7 @@ code/ch02/ch02.ipynb を開く。ボタンで実行できるらしい。
 
 IPython前提になっている？ところをコメントアウト, 例えば以下のような行
  get_ipython().magic(u'load_ext watermark') 
- from IPython.display import Image                                                                                                 
+ from IPython.display import Image
  Image(filename='./images/02_01.png', width=500)
 
 さらに、matplotlib でエラーになるので、以下をインストールする。

@@ -42,6 +42,8 @@ sudo つける
 やっぱりjupyter気持ち悪い。やめたい。
 
 
+3系のほうが良いのか?
+$ sudo apt install python3-pip
 
 
 

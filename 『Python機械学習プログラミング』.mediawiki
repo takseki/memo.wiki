@@ -12,13 +12,16 @@ Pythonは2系と3系の両方入っていた。
 pip をインストール。
  $ sudo apt install python-pip
 
-必要なライブラリのパッケージをインストール。
+必要なライブラリのパッケージをインストール。(sudo要る場合もある)
  $ pip install numpy
  $ pip install scipy
  $ pip install scikit-learn
  $ pip install matplotlib
  $ pip install pandas
 
+3系(python3コマンド)でも動かせるようにするには、
+ $ sudo apt install python3-pip
+としてpip3でpipと同じようにパッケージをインストールしておく。
 
 サンプルコードが Jupyter Notebook で書かれているので、そのままだと実行できない。
 仕方ないから、Jupyter Notebook入れてみる。
@@ -41,17 +44,22 @@ sudo つける
 
 やっぱりjupyterよく分からないし気持ち悪い。やめたい。
 
+.ipynbを.py に変換する
+ $ jupyter nbconvert --to python code/ch02/ch02.ipynb
 
-3系のほうが良いのか?
-$ sudo apt install python3-pip
+IPython前提になっている？ところをコメントアウト, 例えば以下のような行
+ get_ipython().magic(u'load_ext watermark') 
+ from IPython.display import Image                                                                                                 
+ Image(filename='./images/02_01.png', width=500)
 
-pip3 でインストールし直し
-
- $ python3 ch02-01.py 
+ $ python ch02.py 
  Traceback (most recent call last):
   File "/usr/lib/python3.5/tkinter/__init__.py", line 36, in <module>
     import _tkinter
  ImportError: No module named '_tkinter', please install the python3-tk package
 
+matplotlib でエラーになっている。いわれた通りインストールしてみる。
  $ sudo apt install python3-tk
 
+ $ python ch02.py 
+動いた。

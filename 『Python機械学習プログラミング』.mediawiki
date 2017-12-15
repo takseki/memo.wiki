@@ -45,5 +45,13 @@ sudo つける
 3系のほうが良いのか?
 $ sudo apt install python3-pip
 
+pip3 でインストールし直し
 
+ $ python3 ch02-01.py 
+ Traceback (most recent call last):
+  File "/usr/lib/python3.5/tkinter/__init__.py", line 36, in <module>
+    import _tkinter
+ ImportError: No module named '_tkinter', please install the python3-tk package
+
+ $ sudo apt install python3-tk
 

@@ -47,13 +47,8 @@ IPython前提になっている？ところをコメントアウト, 例えば�
  from IPython.display import Image                                                                                                 
  Image(filename='./images/02_01.png', width=500)
 
- $ python ch02.py 
- Traceback (most recent call last):
-  File "/usr/lib/python3.5/tkinter/__init__.py", line 36, in <module>
-    import _tkinter
- ImportError: No module named '_tkinter', please install the python3-tk package
-⇒ matplotlib でエラーになっている。いわれた通りインストールしてみる。
+さらに、matplotlib でエラーになるので、以下をインストールする。
+ $ sudo apt install python-tk  (3系の場合、python3-tk)
 
- $ sudo apt install python3-tk
+これで実行すると、学習結果のグラフが順に表示されるはず。
  $ python ch02.py 
-⇒ 動いた。

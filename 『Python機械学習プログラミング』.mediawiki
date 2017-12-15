@@ -31,7 +31,7 @@ pip をアップデートする。
 再度
  $ pip install jupyter notebook
 別のエラーになる
-Installing collected packages: scandir, pathlib2, pickleshare, simplegeneric, enum34, decorator, ipython-genutils, traitlets, backports.shutil-get-terminal-size, pygments, ptyprocess, pexpect, wcwidth, prompt-toolkit, ipython, singledispatch, certifi, backports-abc, tornado, pyzmq, jupyter-core, jupyter-client, ipykernel, jupyter-console, qtconsole, functools32, jsonschema, nbformat, webencodings, html5lib, bleach, mistune, testpath, MarkupSafe, jinja2, configparser, entrypoints, pandocfilters, nbconvert, terminado, notebook, widgetsnbextension, ipywidgets, jupyter
+ Installing collected packages: scandir, pathlib2, pickleshare, simplegeneric, enum34, decorator, ipython-genutils, traitlets, backports.shutil-get-terminal-size, pygments, ptyprocess, pexpect, wcwidth, prompt-toolkit, ipython, singledispatch, certifi, backports-abc, tornado, pyzmq, jupyter-core, jupyter-client, ipykernel, jupyter-console, qtconsole, functools32, jsonschema, nbformat, webencodings, html5lib, bleach, mistune, testpath, MarkupSafe, jinja2, configparser, entrypoints, pandocfilters, nbconvert, terminado, notebook, widgetsnbextension, ipywidgets, jupyter
 Exception:
 Traceback (most recent call last):
   File "/home/tsekiguchi/.local/lib/python2.7/site-packages/pip/basecommand.py", line 215, in main
@@ -50,4 +50,4 @@ Traceback (most recent call last):
     shutil.copyfile(srcfile, destfile)
   File "/usr/lib/python2.7/shutil.py", line 83, in copyfile
     with open(dst, 'wb') as fdst:
-IOError: [Errno 13] 許可がありません: '/usr/local/lib/python2.7/dist-packages/_scandir.so'
+ IOError: [Errno 13] 許可がありません: '/usr/local/lib/python2.7/dist-packages/_scandir.so'

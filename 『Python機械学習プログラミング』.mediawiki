@@ -36,3 +36,12 @@ sudo つける
  $ sudo pip install jupyter notebook
 成功した。
 
+ $ jupyter notebook
+で起動する。
+
+やっぱりjupyter気持ち悪い。やめたい。
+
+
+
+
+

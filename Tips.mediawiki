@@ -8,3 +8,9 @@
  passwd: files
  group: files
 デフォルトだと files db の順で検索しに行くところを、files のみにしている。
+
+== PowerPointの数式モードをTeXスタイルで入力可能にする ==
+Word は切り替え用のメニューが用意されているが、PowerPointにはないため設定が必要。
+
+数式オートコレクションに切り替え用の制御文字を追加すればよい。
+https://blogs.technet.microsoft.com/microsoft_office_/2017/08/04/latex-math-in-office/

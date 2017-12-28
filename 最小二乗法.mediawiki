@@ -79,6 +79,7 @@ Aの列空間の正規直交基底{e_i}を用意して、
  = \sum_i^N  { \sum_k a_k P^-1_{ki} (\sum_l a_l P^-1_{li})^t }
  = \sum_k \sum_l ( a_k (P^-1P^-1^t)_{kl} a_l^t ) 
 となる。あとは、P^-1P^-1^t が (A^t A)^-1 に一致していればよい。
+言い換えれば、P^t P が A^t A に一致していればよい。
  (A^t A)_{ij} = a_i^t a_j = \sum_k (e_k P_{ki})^t  \sum_l e_l P_{lj} 
  = \sum_k \sum_l P_{ki} e_k^t e_l P_{lj} 
  = \sum_k  P^t_{ik} P_{kj}     ({e}が正規直交なので e_k^t e_l = \delta_{kl} を使った)

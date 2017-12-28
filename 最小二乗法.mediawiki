@@ -76,8 +76,8 @@ Aの列空間の正規直交基底{e_i}を用意して、
  e_j = \sum_i a_i P^-1_{ij} 
 である。よって
  P_{col A} = \sum_i^N (e_i e_i^t) 
- = \sum_i^N   (\sum_k a_k P^-1_{ki} (\sum_l a_l P^-1_{li})^t ) 
- = \sum_k \sum_l ( a_k (P^-1)^2_{kl} a_l ) 
+ = \sum_i^N  { \sum_k a_k P^-1_{ki} (\sum_l a_l P^-1_{li})^t }
+ = \sum_k \sum_l ( a_k (P^-1)^2_{kl} a_l^t ) 
 となる。あとは、P^2 が (A^t A) に一致していればよい。
  (A^t A)_{ij} = a_i^t a_j = \sum_k (e_k P_{ki})^t  \sum_l e_l P_{lj} 
  = \sum_k \sum_l P_{ik} e_k^t e_l P_{lj} 

@@ -6,5 +6,4 @@ Welcome to the memo wiki!
 * [[Eclipse]]
 * [[C言語によるオブジェクト指向プログラミング]]
 * [[CMSIS-RTOS]]
-* [[『プログラミングのための確率統計』]]
 * [[最小二乗法]]

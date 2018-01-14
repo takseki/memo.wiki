@@ -84,4 +84,4 @@ n>m(=rank(A)) のとき、
  (A A^t)^-1 = U diag(σ_i^-2) U^t
 となり、したがって、
  A^t (A A^t)^-1 = V Σ^t U^t U diag(σ_i^-2) U^t  = V Σ^t diag(σ_i^-2) U^t = V Σ+ U^t
- 
+となる。

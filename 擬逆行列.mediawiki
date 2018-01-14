@@ -69,3 +69,19 @@ m,nの大小によらない疑似逆行列の表現が得られる。
  A+ = V (Σ+) U^t
 Σ+ は Σ において、0でない特異値 σ については 1/σ におきかえ、残りを 0 としたもの。
 
+この表現と、A, A^t を使って書いた擬逆行列の表式が一致することは以下のように確かめられる。
+
+m>n(=rank(A)) のとき、
+ A^t A = V Σ^t U^t U Σ V^t = V Σ^t Σ V^t = V diag(σ_i^2) V^t
+より、
+ (A^t A)^-1 = V diag(σ_i^-2) V^t
+となり、したがって、
+ (A^t A)^-1 A^t = V diag(σ_i^-2) V^t V Σ^t U^t = V diag(σ_i^-2) Σ^t U^t = V Σ+ U^t
+
+n>m(=rank(A)) のとき、
+ A A^t = U Σ V^t V Σ^t U^t = U Σ Σ^t U^t = U diag(σ_i^2) U^t
+より、
+ (A A^t)^-1 = U diag(σ_i^-2) U^t
+となり、したがって、
+ A^t (A A^t)^-1 = V Σ^t U^t U diag(σ_i^-2) U^t  = V Σ^t diag(σ_i^-2) U^t = V Σ+ U^t
+ 

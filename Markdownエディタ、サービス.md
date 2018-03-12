@@ -7,10 +7,12 @@
 
 インライン数式は$で囲む、別行立ては$$で囲む。
 
-### Github に同期可能
+### Github に同期可能 (Synchronize)
 Githubまたはgists
 
-### Blogger（またはWordPress）にアップできる。
+後述のPublishでもできるが違いは?
+
+### Blogger（またはWordPress）にアップ (Publish)
 アップする形式を Styled HTML にする。
 
 内容を修正したい場合は、SlackEditで編集して、再度Publishボタンを押せばよい。

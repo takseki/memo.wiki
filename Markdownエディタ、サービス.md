@@ -2,7 +2,9 @@
 ## StackEdit
 プレビューを見ながら編集できる。
 
-### MathJaxをサポートしているので、数式を含むことができる。
+### KaTeX
+> You can render LaTeX mathematical expressions using KaTeX:
+
 インライン数式は$で囲む、別行立ては$$で囲む。
 
 ### Github に同期可能

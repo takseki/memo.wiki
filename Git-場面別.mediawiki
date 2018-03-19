@@ -1,0 +1,10 @@
+== ブランチ関連 ==
+=== トピックブランチをいったんmasterに合流させてから、続けて使う場合 ===
+まずは master にマージ。
+ $ git co master
+ $ git merge --no-ff topic
+
+問題はこの後、topicをどうするか。
+いったん合流地点に進めてから、再度派生させる場合、Fast Forward で進める。
+ $ git co topic
+ $ git merge --ff-only master  # masterと同じ合流地点に進める

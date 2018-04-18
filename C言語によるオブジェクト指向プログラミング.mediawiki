@@ -31,7 +31,7 @@ C++では一般的なオブジェクト指向言語と異なり、コンスト�
  Circle circle = {
    .radius = 5.0
  };
-以下のような関数形式マクロを提供しておく方法がよく使われる。
+以下のような関数形式マクロを提供しておく方法も使われることがある。
  #define NewCircle(r) { (r) }
  Circle circle = NewCircle(5.0)
 

@@ -10,7 +10,7 @@ osMailは単にosPoolを内部に含んだosMessageと考えて良い。
 ただし、osMailAllocで獲得できるメモリサイズは固定であるため、キューに入れるデータサイズが固定の場合に使うべきである。
 
 == シグナル ==
-osSignalWait は本来は指定したシグナルを AND で待つ仕様であるが、STM32では FreeRTOS の Direct Dask Notification を使って実装されている。
+osSignalWait は本来は指定したシグナルを AND で待つ仕様であるが、STM32では FreeRTOS の Direct Task Notification を使って実装されている。
 これだと uint_32 のすべてのビットフラグを OR で待っていることになる。
 osSignalWait の引数に与えているシグナルは、wait解除後にクリアされるシグナルとなっている。
 

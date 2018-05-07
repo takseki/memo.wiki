@@ -26,7 +26,11 @@ Windowsの環境変数として、LANGを設定するとgit diff, git logが化�
 設定ファイル .vimrc をどこに置いたら良いのかよく分からない。
 
 == PowerShell から使う ==
-Windows PowerShell から使う場合、posh-git をインストールするとさらに便利 [http://opcdiary.net/?page_id=27065]
+Windows PowerShell から使う場合、posh-git をインストールするとさらに便利
+* 古い [http://opcdiary.net/?page_id=27065]
+* Windows10向け http://blog.shibayan.jp/entry/20171203/1512302414
+Windows7 の場合、PowerShell自体をアップデートしたらあとは同じようにできた。
+* https://qiita.com/busonx/items/2ebca42866833516c772
 
 == 色付けが見づらい ==
 status や diff の色に暗い色が使われていて、見づらい。

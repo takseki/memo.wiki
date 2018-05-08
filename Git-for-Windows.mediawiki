@@ -32,6 +32,14 @@ Windows PowerShell から使う場合、posh-git をインストールすると�
 Windows7 の場合、PowerShell自体をアップデートしたらあとは同じようにできた。
 * https://qiita.com/busonx/items/2ebca42866833516c772
 
+起動時にposh-gitを読み込むようにprofileに書き込んでおく必要がある。
+ $profile
+と打つと、起動時に読み込まれる.ps1ファイルが表示される。
+そのファイルを開く、または、なければ作成し、
+ Import-Module posh-git
+と書いておく。
+
+
 == 色付けが見づらい ==
 status や diff の色に暗い色が使われていて、見づらい。
  git config --global color.ui false

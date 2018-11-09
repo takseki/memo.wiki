@@ -91,7 +91,7 @@ Aの列空間の正規直交基底{e_i}を用意して、
  = \sum_k  P^t_{ik} P_{kj}     ({e}が正規直交なので e_k^t e_l = \delta_{kl} を使った)
  = (P^t P)_{ij}
 
-もう少しスマートな説明は、[[射影行列]]を参照。
+もう少しスマートな説明は、[https://qiita.com/takseki/items/e0de89ab82d4d287a0d7 射影行列] を参照。
 
 == 疑似逆行列 ==
  Ax=b

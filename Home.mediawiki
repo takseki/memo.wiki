@@ -7,4 +7,4 @@ Welcome to the memo wiki!
 * [[C言語によるオブジェクト指向プログラミング]]
 * [[CMSIS-RTOS]]
 * [[最小二乗法]]
-* [[仮想マシン]]
+* [[VMWare]]

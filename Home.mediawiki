@@ -8,3 +8,4 @@ Welcome to the memo wiki!
 * [[CMSIS-RTOS]]
 * [[最小二乗法]]
 * [[VMWare]]
+* [[Emacs]]

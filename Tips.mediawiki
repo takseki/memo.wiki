@@ -1,3 +1,7 @@
+== Windows の HOMEDRIVE がネットワークドライブに割り当たっているのを変更する ==
+
+https://superuser.com/questions/246731/how-do-i-change-homedrive-homepath-and-homeshare-in-windows-xp
+
 == ドメイン参加しているPCでCygwinのファイルアクセスが遅い ==
 以下のコマンドでpasswd, groupファイルを作る
  mkpasswd -l -c > /etc/passwd

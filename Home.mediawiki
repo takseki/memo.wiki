@@ -3,6 +3,7 @@ Welcome to the memo wiki!
 ** [[Git for Windows]]
 ** [[git svn]]
 * [[C, C＋＋]]
+* [[cmake]]
 * [[Visual C]]
 * [[Eclipse]]
 * [[C言語によるオブジェクト指向プログラミング]]

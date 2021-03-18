@@ -1,4 +1,4 @@
-## target_libraries の属性 (public, private, interface)
+## target_link_libraries の属性 (public, private, interface)
 
 https://stackoverflow.com/questions/26037954/cmake-target-link-libraries-interface-dependencies
 

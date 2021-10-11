@@ -46,6 +46,10 @@ rebase は公開ブランチの歴史をなるべく直線的に保つ（キレ�
 * リモートリポジトリにプッシュしない、プライベートなローカルブランチを公開ブランチにマージするとき、プライベートブランチを公開ブランチに rebase、その後、公開ブランチでプライベートブランチを merge するとプライベートブランチの変更が早送りマージで取り込まれる。
 ** 正式なやり方ではあるが、わりと面倒くさい。
 
+* git pull --rebase すると、ローカルで作成したマージコミットが失われる。
+** rebase は平坦化するため。マージコミットを保つには、rebase --perserve-merges が必要
+** git pull のときは git pull --rebase=perserver-merges とする https://stackoverflow.com/questions/21364636/git-pull-rebase-preserve-merges
+
 == 早送り(fast forward)マージ ==
 git のマージには普通のマージと早送りマージがある。
 早送りマージは新たなマージコミットが作られず、単にブランチの指すコミットが移動するだけである。
